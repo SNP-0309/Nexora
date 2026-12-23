@@ -153,8 +153,11 @@ The assignment specifies a monthly subscription of 10 leads and payment-triggere
 | `GET` | `/api/dashboard` | Admin | Polling-ready dashboard summary & leads |
 | `GET` | `/api/leads/pending` | Admin | List pending leads with pagination/filters |
 | `POST` | `/api/leads/:id/retry-allocation` | Admin | Retry allocation for a pending lead |
-| `POST` | `/api/subscribe` | Public | Initiate `PENDING` subscription payment |
+| `POST` | `/api/subscribe` | Admin | Initiate `PENDING` subscription payment |
 | `POST` | `/api/webhook/payment-success` | HMAC | Process signed payment webhook (`SUCCESS`/`FAILED`) |
+| `GET` | `/api/payments` | Admin | List all payments with provider & event counts |
+| `GET` | `/api/payments/:id` | Admin | Get payment details, provider & event history |
+| `GET` | `/api/payments/:id/events` | Admin | Get webhook event history for a payment |
 | `GET` | `/api/notifications/failed` | Admin | List failed notification outbox records |
 | `POST` | `/api/notifications/:id/retry` | Admin | Retry a failed notification |
 | `POST` | `/api/test/generate-leads` | Admin | Generate 1, 10, or 20 concurrent leads |

@@ -345,6 +345,59 @@ describe.skipIf(!hasDatabaseUrl)(
 
       expect(first.processed).toBe(true);
       expect(second.duplicateEvent).toBe(true);
+
+      // Conflicting payload reusing the same eventId must be rejected with 409
+      const conflictingPayload = JSON.stringify({
+        eventId: "evt_dup_001",
+        paymentReference: payment.paymentReference,
+        status: "FAILED",
+      });
+      const conflictingSig = computeWebhookSignature(
+        conflictingPayload,
+        process.env.WEBHOOK_SECRET!
+      );
+
+      await expect(
+        processPaymentWebhook(conflictingPayload, conflictingSig)
+      ).rejects.toSatisfy(
+        (err: unknown) =>
+          isAppError(err) &&
+          err.statusCode === 409 &&
+          err.code === "CONFLICTING_EVENT_PAYLOAD"
+      );
+    });
+
+    it("12b. Concurrent duplicate webhooks are processed once and prevent multiple pending payments", async () => {
+      const payment = await createSubscriptionPayment(1);
+
+      // Second pending payment for same provider is rejected
+      await expect(createSubscriptionPayment(1)).rejects.toSatisfy(
+        (err: unknown) =>
+          isAppError(err) &&
+          err.statusCode === 409 &&
+          err.code === "PENDING_PAYMENT_EXISTS"
+      );
+
+      const payload = JSON.stringify({
+        eventId: "evt_concurrent_dup",
+        paymentReference: payment.paymentReference,
+        status: "SUCCESS",
+      });
+      const sig = computeWebhookSignature(payload, process.env.WEBHOOK_SECRET!);
+
+      const results = await Promise.all([
+        processPaymentWebhook(payload, sig),
+        processPaymentWebhook(payload, sig),
+        processPaymentWebhook(payload, sig),
+      ]);
+
+      expect(results.filter((r) => r.processed === true)).toHaveLength(1);
+      expect(results.filter((r) => r.duplicateEvent === true)).toHaveLength(2);
+
+      const quotaPeriodsForPayment = await prisma.providerQuotaPeriod.count({
+        where: { paymentId: payment.paymentId },
+      });
+      expect(quotaPeriodsForPayment).toBe(1);
     });
 
     it("13. Same payment with different event IDs never resets quota twice and late FAILED never reverses SUCCESS", async () => {

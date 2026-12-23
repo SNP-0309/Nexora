@@ -7,22 +7,24 @@ export const subscribeSchema = z.object({
     .positive("providerId must be positive"),
 });
 
-export const paymentWebhookSchema = z.object({
-  eventId: z
-    .string({ required_error: "eventId is required" })
-    .trim()
-    .min(1, "eventId cannot be empty")
-    .max(128, "eventId is too long"),
-  paymentId: z
-    .string({ required_error: "paymentId is required" })
-    .trim()
-    .min(1, "paymentId cannot be empty")
-    .max(128, "paymentId is too long"),
-  status: z.enum(["SUCCESS", "FAILED"], {
-    required_error: "status is required",
-    invalid_type_error: "status must be SUCCESS or FAILED",
-  }),
-});
+export const paymentWebhookSchema = z
+  .object({
+    eventId: z
+      .string({ required_error: "eventId is required" })
+      .trim()
+      .min(1, "eventId cannot be empty")
+      .max(128, "eventId is too long"),
+    paymentId: z.string().trim().min(1).max(128).optional(),
+    paymentReference: z.string().trim().min(1).max(128).optional(),
+    status: z.enum(["SUCCESS", "FAILED"], {
+      required_error: "status is required",
+      invalid_type_error: "status must be SUCCESS or FAILED",
+    }),
+  })
+  .refine((data) => Boolean(data.paymentId || data.paymentReference), {
+    message: "Either paymentId or paymentReference is required",
+    path: ["paymentReference"],
+  });
 
 export type SubscribeInput = z.infer<typeof subscribeSchema>;
 export type PaymentWebhookInput = z.infer<typeof paymentWebhookSchema>;

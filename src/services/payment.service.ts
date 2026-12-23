@@ -19,6 +19,27 @@ export async function createSubscriptionPayment(providerId: number) {
     throw new AppError(404, "PROVIDER_NOT_FOUND", "Provider not found");
   }
 
+  const existingPending = await prisma.payment.findFirst({
+    where: {
+      providerId,
+      status: PaymentStatus.PENDING,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+
+  if (existingPending) {
+    throw new AppError(
+      409,
+      "PENDING_PAYMENT_EXISTS",
+      "A pending payment already exists for this provider",
+      {
+        paymentId: existingPending.id,
+        paymentReference: existingPending.paymentReference,
+        status: existingPending.status,
+      }
+    );
+  }
+
   const paymentReference = `PAY_${providerId}_${Date.now()}_${crypto
     .randomBytes(4)
     .toString("hex")
@@ -80,6 +101,7 @@ export async function processPaymentWebhook(
   }
 
   const payload = paymentWebhookSchema.parse(parsedJson);
+  const paymentReference = (payload.paymentReference ?? payload.paymentId)!;
 
   return prisma.$transaction(
     async (tx) => {
@@ -91,6 +113,17 @@ export async function processPaymentWebhook(
     });
 
     if (existingEvent) {
+      if (
+        existingEvent.paymentReference !== paymentReference ||
+        existingEvent.status !== payload.status
+      ) {
+        throw new AppError(
+          409,
+          "CONFLICTING_EVENT_PAYLOAD",
+          "Event ID has already been used with a different payload"
+        );
+      }
+
       return {
         processed: false,
         duplicateEvent: true,
@@ -103,7 +136,7 @@ export async function processPaymentWebhook(
 
     // 2. Validate payment reference
     const payment = await tx.payment.findUnique({
-      where: { paymentReference: payload.paymentId },
+      where: { paymentReference },
     });
 
     if (!payment) {
@@ -243,4 +276,62 @@ export async function processPaymentWebhook(
     },
     { maxWait: 30000, timeout: 60000 }
   );
+}
+
+export async function listPayments() {
+  return prisma.payment.findMany({
+    orderBy: { createdAt: "desc" },
+    include: {
+      provider: {
+        select: { id: true, name: true, email: true, isActive: true },
+      },
+      _count: {
+        select: { events: true },
+      },
+    },
+  });
+}
+
+export async function getPaymentById(paymentId: number) {
+  const payment = await prisma.payment.findUnique({
+    where: { id: paymentId },
+    include: {
+      provider: {
+        select: { id: true, name: true, email: true, isActive: true },
+      },
+      events: {
+        orderBy: { createdAt: "desc" },
+      },
+      quotaPeriod: true,
+    },
+  });
+
+  if (!payment) {
+    throw new AppError(404, "PAYMENT_NOT_FOUND", "Payment not found");
+  }
+
+  return payment;
+}
+
+export async function getPaymentEvents(paymentId: number) {
+  const payment = await prisma.payment.findUnique({
+    where: { id: paymentId },
+    select: {
+      id: true,
+      paymentReference: true,
+      status: true,
+      providerId: true,
+    },
+  });
+
+  if (!payment) {
+    throw new AppError(404, "PAYMENT_NOT_FOUND", "Payment not found");
+  }
+
+  const events = await prisma.paymentEvent.findMany({
+    where: { paymentId },
+    orderBy: { createdAt: "desc" },
+  });
+
+  return { payment, events };
 }
