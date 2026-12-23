@@ -11,16 +11,24 @@ export const generateLeadsSchema = z.object({
   simulateNotificationFailure: z.boolean().optional().default(false),
 });
 
+export const duplicateLeadsTestSchema = z.object({
+  serviceId: z.coerce.number().int().positive().default(1),
+  attempts: z.coerce.number().int().min(2).max(10).default(5),
+});
+
 export const simulatePaymentSchema = z.object({
   providerId: z.coerce.number().int().positive().optional(),
   paymentId: z.string().trim().min(1).optional(),
   scenario: z.enum([
     "SUCCESS",
     "FAILED",
+    "DUPLICATE",
     "DUPLICATE_WEBHOOK",
     "INVALID_SIGNATURE",
+    "SAME_PAYMENT_DIFFERENT_EVENT",
   ]),
 });
 
 export type GenerateLeadsInput = z.infer<typeof generateLeadsSchema>;
+export type DuplicateLeadsTestInput = z.infer<typeof duplicateLeadsTestSchema>;
 export type SimulatePaymentInput = z.infer<typeof simulatePaymentSchema>;

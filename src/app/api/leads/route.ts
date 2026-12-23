@@ -8,12 +8,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const validated = createLeadSchema.parse(body);
 
-    const simulateFailure =
-      request.headers.get("x-simulate-notification-failure") === "true";
-
-    const result = await createAndDistributeLead(validated, {
-      simulateFailure,
-    });
+    const result = await createAndDistributeLead(validated);
 
     const message =
       result.allocationStatus === "ALLOCATED"

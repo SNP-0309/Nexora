@@ -197,12 +197,14 @@ export async function retryPendingLeadAllocation(
 }
 
 export async function retryAllPendingAllocations(
-  notificationOptions: NotificationDispatchOptions = {}
+  notificationOptions: NotificationDispatchOptions = {},
+  limit = 20
 ) {
   const pendingLeads = await prisma.lead.findMany({
     where: { status: LeadStatus.PENDING },
     select: { id: true },
     orderBy: { createdAt: "asc" },
+    take: limit,
   });
 
   const results = [];

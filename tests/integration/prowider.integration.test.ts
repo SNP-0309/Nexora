@@ -30,6 +30,10 @@ import {
   getFailedNotifications,
   retryNotificationById,
 } from "@/services/notification.service";
+import {
+  runDatabaseIntegrityChecks,
+  testDuplicateLeadsConcurrency,
+} from "@/services/test.service";
 import { seedDatabase } from "../../prisma/seed";
 
 const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
@@ -479,11 +483,46 @@ describe.skipIf(!hasDatabaseUrl)(
         const retried = await retryNotificationById(notif.id, {
           simulateFailure: false,
         });
-        expect(retried.status).toBe("SENT");
+        expect(retried.alreadySent).toBe(false);
+        expect(retried.notification.status).toBe("SENT");
       }
 
+      // Retrying an already SENT notification does not send again or increment retryCount
+      const alreadySentRetry = await retryNotificationById(failed[0].id, {
+        simulateFailure: false,
+      });
+      expect(alreadySentRetry.alreadySent).toBe(true);
+      expect(alreadySentRetry.notification.status).toBe("SENT");
+      expect(alreadySentRetry.notification.retryCount).toBe(2);
+
+      // Concurrent retry protection on a FAILED notification
+      const created2 = await createAndDistributeLead(
+        {
+          customerName: "Notif Concurrent Customer",
+          mobileNumber: "9000000502",
+          city: "Mangalore",
+          serviceId: 2,
+          description: "Test concurrent notification retry",
+        },
+        { simulateFailure: true }
+      );
+      const targetNotifId = created2.lead.notifications[0].id;
+      const concurrentRetries = await Promise.allSettled([
+        retryNotificationById(targetNotifId, { simulateFailure: false }),
+        retryNotificationById(targetNotifId, { simulateFailure: false }),
+      ]);
+      const fulfilled = concurrentRetries.filter((r) => r.status === "fulfilled");
+      expect(fulfilled.length).toBeGreaterThanOrEqual(1);
+
+      const finalNotif = await prisma.notification.findUniqueOrThrow({
+        where: { id: targetNotifId },
+      });
+      expect(finalNotif.status).toBe("SENT");
+      expect(finalNotif.retryCount).toBe(2);
+
+      // Remove failed[0..2] check is now only 2 failed from created2 (remaining 2 notifications)
       const afterRetryFailed = await getFailedNotifications();
-      expect(afterRetryFailed).toHaveLength(0);
+      expect(afterRetryFailed).toHaveLength(2);
 
       const totalNotifications = await prisma.notification.count({
         where: { leadId: created.lead.id },
@@ -524,6 +563,19 @@ describe.skipIf(!hasDatabaseUrl)(
       const secondRetry = await retryPendingLeadAllocation(pendingLead.lead.id);
       expect(secondRetry.alreadyAllocated).toBe(true);
       expect(secondRetry.lead.leadAssignments).toHaveLength(3);
+    });
+
+    it("17. Simultaneous duplicate leads test and read-only database integrity check pass", async () => {
+      const dupResult = await testDuplicateLeadsConcurrency(1, 5);
+      expect(dupResult.createdCount).toBe(1);
+      expect(dupResult.duplicateRejectedCount).toBe(4);
+      expect(dupResult.differentServiceAllowed).toBe(true);
+
+      const integrity = await runDatabaseIntegrityChecks();
+      expect(integrity.overallStatus).toBe("PASS");
+      for (const check of integrity.checks) {
+        expect(check.status).toBe("PASS");
+      }
     });
   }
 );

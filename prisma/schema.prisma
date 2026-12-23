@@ -37,6 +37,7 @@ enum NotificationChannel {
 
 enum NotificationStatus {
   PENDING
+  PROCESSING
   SENT
   FAILED
 }
@@ -228,6 +229,7 @@ model Notification {
   lastError        String?
   lastAttemptAt    DateTime?
   sentAt           DateTime?
+  processingUntil  DateTime?
   createdAt        DateTime            @default(now())
   updatedAt        DateTime            @updatedAt
 

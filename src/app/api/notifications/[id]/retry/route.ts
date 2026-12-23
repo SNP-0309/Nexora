@@ -21,16 +21,18 @@ export async function POST(
       );
     }
 
-    const simulateFailure =
-      request.headers.get("x-simulate-notification-failure") === "true";
+    const result = await retryNotificationById(notificationId);
 
-    const updated = await retryNotificationById(notificationId, {
-      simulateFailure,
-    });
+    if (result.alreadySent) {
+      return successResponse(
+        result.notification,
+        "Notification was already sent; no duplicate email dispatched"
+      );
+    }
 
     return successResponse(
-      updated,
-      updated.status === "SENT"
+      result.notification,
+      result.notification.status === "SENT"
         ? "Notification sent successfully"
         : "Notification retry failed"
     );

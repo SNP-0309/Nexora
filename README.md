@@ -158,13 +158,16 @@ The assignment specifies a monthly subscription of 10 leads and payment-triggere
 | `GET` | `/api/payments` | Admin | List all payments with provider & event counts |
 | `GET` | `/api/payments/:id` | Admin | Get payment details, provider & event history |
 | `GET` | `/api/payments/:id/events` | Admin | Get webhook event history for a payment |
+| `GET` | `/api/notifications` | Admin | List notification outbox records (optional `?status=`) |
 | `GET` | `/api/notifications/failed` | Admin | List failed notification outbox records |
-| `POST` | `/api/notifications/:id/retry` | Admin | Retry a failed notification |
+| `POST` | `/api/notifications/:id/retry` | Admin | Atomically claim & retry a failed/pending notification |
 | `POST` | `/api/test/generate-leads` | Admin | Generate 1, 10, or 20 concurrent leads |
+| `POST` | `/api/test/duplicate-leads` | Admin | Test simultaneous duplicate enquiry rejection |
 | `POST` | `/api/test/simulate-payment` | Admin | Simulate webhook scenarios |
 | `POST` | `/api/test/retry-notifications` | Admin | Retry all failed notifications |
-| `POST` | `/api/test/retry-allocations` | Admin | Retry all pending lead allocations |
+| `POST` | `/api/test/retry-allocations` | Admin | Retry up to 20 pending lead allocations |
 | `GET` | `/api/test/quotas` | Admin | Snapshot of provider quotas & rotation state |
+| `GET` | `/api/test/integrity` | Admin | Read-only database integrity verification |
 
 ---
 
