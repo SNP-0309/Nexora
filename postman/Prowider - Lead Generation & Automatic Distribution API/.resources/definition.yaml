@@ -1,0 +1,10 @@
+$kind: collection
+description: Complete Postman collection for testing Prowider backend REST APIs, HMAC-SHA256 payment webhooks, notification recovery, and concurrent load testing.
+variables:
+  baseUrl: http://localhost:3000
+  adminToken: replace-with-admin-token
+  webhookSecret: replace-with-webhook-secret
+  providerId: "1"
+  paymentId: PAY_1_EXAMPLE_REF
+  leadId: "1"
+  notificationId: "1"

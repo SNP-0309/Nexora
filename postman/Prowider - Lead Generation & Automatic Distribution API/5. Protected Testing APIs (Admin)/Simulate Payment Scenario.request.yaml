@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/test/simulate-payment"
+method: POST
+headers:
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "providerId": {{providerId}},
+      "scenario": "SUCCESS"
+    }
+order: 2000

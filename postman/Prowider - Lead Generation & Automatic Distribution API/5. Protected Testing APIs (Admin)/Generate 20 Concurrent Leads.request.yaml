@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/test/generate-leads"
+method: POST
+headers:
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "count": 20,
+      "serviceId": 1,
+      "simulateNotificationFailure": false
+    }
+order: 1000

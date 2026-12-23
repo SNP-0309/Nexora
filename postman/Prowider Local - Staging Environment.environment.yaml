@@ -1,0 +1,16 @@
+name: Prowider Local / Staging Environment
+values:
+  - key: baseUrl
+    value: 'http://localhost:3000'
+  - key: adminToken
+    value: replace-with-ADMIN_API_TOKEN-from-env
+  - key: webhookSecret
+    value: replace-with-WEBHOOK_SECRET-from-env
+  - key: providerId
+    value: '1'
+  - key: paymentId
+    value: PAY_1_EXAMPLE_REF
+  - key: leadId
+    value: '1'
+  - key: notificationId
+    value: '1'

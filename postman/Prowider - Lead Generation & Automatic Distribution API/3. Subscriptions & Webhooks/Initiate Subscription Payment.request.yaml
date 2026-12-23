@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/subscribe"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "providerId": {{providerId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const json = pm.response.json();
+      if (json && json.data && json.data.paymentReference) {
+          pm.environment.set('paymentId', json.data.paymentReference);
+      }
+    language: text/javascript
+order: 1000

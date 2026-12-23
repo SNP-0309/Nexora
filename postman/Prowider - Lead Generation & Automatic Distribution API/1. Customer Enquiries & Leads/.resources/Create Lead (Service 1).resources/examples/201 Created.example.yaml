@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: ""
+  method: GET
+response:
+  statusCode: 201
+  statusText: Created
+  body:
+    type: text
+    content: |-
+      {
+        "success": true,
+        "message": "Lead created and allocated successfully",
+        "data": {
+          "allocationStatus": "ALLOCATED",
+          "pendingReason": null,
+          "assignedProviders": [
+            { "providerId": 1, "name": "Provider 1", "isMandatory": true },
+            { "providerId": 2, "name": "Provider 2", "isMandatory": false },
+            { "providerId": 3, "name": "Provider 3", "isMandatory": false }
+          ]
+        }
+      }
+order: 1000

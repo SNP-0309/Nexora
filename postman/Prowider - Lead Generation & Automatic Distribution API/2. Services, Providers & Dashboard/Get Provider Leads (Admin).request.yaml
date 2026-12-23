@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/providers/{{providerId}}/leads?page=1&limit=20&sortOrder=desc"
+method: GET
+headers:
+  Authorization: Bearer {{adminToken}}
+queryParams:
+  - key: page
+    value: "1"
+  - key: limit
+    value: "20"
+  - key: sortOrder
+    value: desc
+  - key: search
+    value: ""
+    disabled: true
+  - key: serviceId
+    value: "1"
+    disabled: true
+order: 4000

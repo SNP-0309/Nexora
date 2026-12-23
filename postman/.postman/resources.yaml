@@ -1,0 +1,16 @@
+# Use this workspace to collaborate
+workspace:
+  id: b8666581-bd43-49af-b106-8a339ee444bd
+
+localResources:
+  collections:
+    - ../Prowider_API.postman_collection.json
+    - ../Prowider - Lead Generation & Automatic Distribution API
+  environments:
+    - ../Prowider Local - Staging Environment.environment.yaml
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../Prowider - Lead Generation & Automatic Distribution API: a7f2b9e1-84c3-4b9a-9f11-prowider0001

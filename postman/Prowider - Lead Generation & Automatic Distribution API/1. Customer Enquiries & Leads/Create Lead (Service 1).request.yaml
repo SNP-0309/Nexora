@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/leads"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "customerName": "Test Customer",
+      "mobileNumber": "9876543210",
+      "city": "Mangalore",
+      "serviceId": 1,
+      "description": "I need the requested service"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const json = pm.response.json();
+      if (json && json.data && json.data.lead && json.data.lead.id) {
+          pm.environment.set('leadId', String(json.data.lead.id));
+      }
+    language: text/javascript
+examples: ./.resources/Create Lead (Service 1).resources/examples
+order: 1000

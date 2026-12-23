@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/api/webhook/payment-success"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "eventId": "evt_{{$timestamp}}",
+      "paymentId": "{{paymentId}}",
+      "status": "SUCCESS"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Dynamically sign the raw request body using HMAC-SHA256
+      const secret = pm.environment.get('webhookSecret') || pm.collectionVariables.get('webhookSecret');
+      const rawBody = pm.request.body.raw
+          .replace('{{paymentId}}', pm.environment.get('paymentId') || '')
+          .replace('{{$guid}}', pm.variables.replaceIn('{{$guid}}'));
+      // Note: resolve variables first so signature matches exact wire body
+      const resolvedBody = pm.variables.replaceIn(pm.request.body.raw);
+      const signature = CryptoJS.HmacSHA256(resolvedBody, secret).toString(CryptoJS.enc.Hex);
+      pm.request.headers.upsert({ key: 'x-webhook-signature', value: signature });
+    language: text/javascript
+order: 2000

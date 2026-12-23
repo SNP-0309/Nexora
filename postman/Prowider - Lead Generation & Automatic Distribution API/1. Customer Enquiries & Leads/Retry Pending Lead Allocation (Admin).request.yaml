@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/api/leads/{{leadId}}/retry-allocation"
+method: POST
+headers:
+  Authorization: Bearer {{adminToken}}
+order: 3000

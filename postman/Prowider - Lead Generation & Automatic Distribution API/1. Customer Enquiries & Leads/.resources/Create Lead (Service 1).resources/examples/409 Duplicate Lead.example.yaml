@@ -1,0 +1,16 @@
+$kind: http-example
+request:
+  url: ""
+  method: GET
+response:
+  statusCode: 409
+  statusText: Conflict
+  body:
+    type: text
+    content: |-
+      {
+        "success": false,
+        "message": "Duplicate enquiry: this mobile number has already submitted an enquiry for the selected service",
+        "code": "DUPLICATE_LEAD"
+      }
+order: 2000
