@@ -1,15 +1,15 @@
 import { NextRequest } from "next/server";
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { requireAdminAuth } from "@/lib/auth";
-import { subscribeSchema } from "@/lib/validators/payment.schema";
-import { createSubscriptionPayment } from "@/services/payment.service";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { requireProviderOrAdminAuth } from "@/backend/lib/auth";
+import { subscribeSchema } from "@/backend/lib/validators/payment.schema";
+import { createSubscriptionPayment } from "@/backend/services/payment.service";
 
 export async function POST(request: NextRequest) {
   try {
-    requireAdminAuth(request);
-
     const body = await request.json();
     const { providerId } = subscribeSchema.parse(body);
+
+    requireProviderOrAdminAuth(request, providerId);
 
     const payment = await createSubscriptionPayment(providerId);
     return successResponse(

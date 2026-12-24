@@ -1,8 +1,8 @@
 import { NextRequest } from "next/server";
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { requireAdminAuth } from "@/lib/auth";
-import { generateLeadsSchema } from "@/lib/validators/test.schema";
-import { generateConcurrentLeads } from "@/services/test.service";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { requireAdminAuth } from "@/backend/lib/auth";
+import { generateLeadsSchema } from "@/backend/lib/validators/test.schema";
+import { generateConcurrentLeads } from "@/backend/services/test.service";
 
 export async function POST(request: NextRequest) {
   try {

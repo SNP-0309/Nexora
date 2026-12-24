@@ -1,5 +1,5 @@
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { prisma } from "@/lib/db";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { prisma } from "@/backend/lib/db";
 
 export async function GET() {
   try {

@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { processPaymentWebhook } from "@/services/payment.service";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { processPaymentWebhook } from "@/backend/services/payment.service";
 
 export async function POST(request: NextRequest) {
   try {

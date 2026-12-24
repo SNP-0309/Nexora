@@ -15,25 +15,25 @@ if (!process.env.ADMIN_API_TOKEN) {
   process.env.ADMIN_API_TOKEN = "test-admin-token";
 }
 
-import { prisma } from "@/lib/db";
-import { isAppError } from "@/lib/errors";
-import { computeWebhookSignature } from "@/lib/webhook-security";
+import { prisma } from "@/backend/lib/db";
+import { isAppError } from "@/backend/lib/errors";
+import { computeWebhookSignature } from "@/backend/lib/webhook-security";
 import {
   createAndDistributeLead,
   retryPendingLeadAllocation,
-} from "@/services/lead.service";
+} from "@/backend/services/lead.service";
 import {
   createSubscriptionPayment,
   processPaymentWebhook,
-} from "@/services/payment.service";
+} from "@/backend/services/payment.service";
 import {
   getFailedNotifications,
   retryNotificationById,
-} from "@/services/notification.service";
+} from "@/backend/services/notification.service";
 import {
   runDatabaseIntegrityChecks,
   testDuplicateLeadsConcurrency,
-} from "@/services/test.service";
+} from "@/backend/services/test.service";
 import { seedDatabase } from "../../prisma/seed";
 
 const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);

@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { requireAdminAuth } from "@/lib/auth";
-import { getFailedNotifications } from "@/services/notification.service";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { requireAdminAuth } from "@/backend/lib/auth";
+import { getFailedNotifications } from "@/backend/services/notification.service";
 
 export async function GET(request: NextRequest) {
   try {

@@ -4,11 +4,11 @@ import {
   PaymentStatus,
   SubscriptionStatus,
 } from "@prisma/client";
-import { prisma } from "@/lib/db";
-import { AppError } from "@/lib/errors";
-import { acquireAllocationQuotaLock } from "@/lib/utils/locks";
-import { verifyWebhookSignature } from "@/lib/webhook-security";
-import { paymentWebhookSchema } from "@/lib/validators/payment.schema";
+import { prisma } from "@/backend/lib/db";
+import { AppError } from "@/backend/lib/errors";
+import { acquireAllocationQuotaLock } from "@/backend/lib/utils/locks";
+import { verifyWebhookSignature } from "@/backend/lib/webhook-security";
+import { paymentWebhookSchema } from "@/backend/lib/validators/payment.schema";
 
 export async function createSubscriptionPayment(providerId: number) {
   const provider = await prisma.provider.findUnique({

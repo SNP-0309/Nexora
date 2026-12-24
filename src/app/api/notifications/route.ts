@@ -1,9 +1,9 @@
 import { NextRequest } from "next/server";
 import { NotificationStatus } from "@prisma/client";
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { requireAdminAuth } from "@/lib/auth";
-import { AppError } from "@/lib/errors";
-import { listNotifications } from "@/services/notification.service";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { requireAdminAuth } from "@/backend/lib/auth";
+import { AppError } from "@/backend/lib/errors";
+import { listNotifications } from "@/backend/services/notification.service";
 
 export async function GET(request: NextRequest) {
   try {

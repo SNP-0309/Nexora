@@ -1,9 +1,9 @@
 import { LeadStatus } from "@prisma/client";
-import { prisma } from "@/lib/db";
-import { AppError } from "@/lib/errors";
-import { acquireAllocationQuotaLock } from "@/lib/utils/locks";
-import { normalizeMobileNumber } from "@/lib/utils/phone";
-import { CreateLeadInput } from "@/lib/validators/lead.schema";
+import { prisma } from "@/backend/lib/db";
+import { AppError } from "@/backend/lib/errors";
+import { acquireAllocationQuotaLock } from "@/backend/lib/utils/locks";
+import { normalizeMobileNumber } from "@/backend/lib/utils/phone";
+import { CreateLeadInput } from "@/backend/lib/validators/lead.schema";
 import { allocateLeadInTransaction } from "./allocation.service";
 import {
   dispatchPendingNotifications,

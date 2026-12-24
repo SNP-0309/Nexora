@@ -1,8 +1,8 @@
 import { NextRequest } from "next/server";
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { requireAdminAuth } from "@/lib/auth";
-import { AppError } from "@/lib/errors";
-import { getPaymentEvents } from "@/services/payment.service";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { requireAdminAuth } from "@/backend/lib/auth";
+import { AppError } from "@/backend/lib/errors";
+import { getPaymentEvents } from "@/backend/services/payment.service";
 
 export async function GET(
   request: NextRequest,

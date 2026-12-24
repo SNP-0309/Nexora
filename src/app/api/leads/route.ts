@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { createLeadSchema } from "@/lib/validators/lead.schema";
-import { createAndDistributeLead } from "@/services/lead.service";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { createLeadSchema } from "@/backend/lib/validators/lead.schema";
+import { createAndDistributeLead } from "@/backend/services/lead.service";
 
 export async function POST(request: NextRequest) {
   try {

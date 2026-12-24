@@ -1,8 +1,8 @@
 import { LeadStatus, PaymentStatus } from "@prisma/client";
-import { prisma } from "@/lib/db";
-import { AppError, isAppError } from "@/lib/errors";
-import { computeWebhookSignature } from "@/lib/webhook-security";
-import { SimulatePaymentInput } from "@/lib/validators/test.schema";
+import { prisma } from "@/backend/lib/db";
+import { AppError, isAppError } from "@/backend/lib/errors";
+import { computeWebhookSignature } from "@/backend/lib/webhook-security";
+import { SimulatePaymentInput } from "@/backend/lib/validators/test.schema";
 import { createAndDistributeLead } from "./lead.service";
 import {
   createSubscriptionPayment,

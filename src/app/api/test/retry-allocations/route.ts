@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { requireAdminAuth } from "@/lib/auth";
-import { retryAllPendingAllocations } from "@/services/lead.service";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { requireAdminAuth } from "@/backend/lib/auth";
+import { retryAllPendingAllocations } from "@/backend/services/lead.service";
 
 export async function POST(request: NextRequest) {
   try {

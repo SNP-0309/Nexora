@@ -1,7 +1,7 @@
 import { LeadStatus, Prisma } from "@prisma/client";
-import { prisma } from "@/lib/db";
-import { AppError } from "@/lib/errors";
-import { PaginationSearchInput } from "@/lib/validators/lead.schema";
+import { prisma } from "@/backend/lib/db";
+import { AppError } from "@/backend/lib/errors";
+import { PaginationSearchInput } from "@/backend/lib/validators/lead.schema";
 
 export async function listServices() {
   return prisma.service.findMany({

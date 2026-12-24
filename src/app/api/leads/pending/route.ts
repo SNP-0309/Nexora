@@ -1,8 +1,8 @@
 import { NextRequest } from "next/server";
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { requireAdminAuth } from "@/lib/auth";
-import { paginationSearchSchema } from "@/lib/validators/lead.schema";
-import { getPendingLeads } from "@/services/dashboard.service";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { requireAdminAuth } from "@/backend/lib/auth";
+import { paginationSearchSchema } from "@/backend/lib/validators/lead.schema";
+import { getPendingLeads } from "@/backend/services/dashboard.service";
 
 export async function GET(request: NextRequest) {
   try {

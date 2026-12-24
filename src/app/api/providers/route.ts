@@ -1,5 +1,5 @@
-import { errorResponse, successResponse } from "@/lib/api-response";
-import { listProviders } from "@/services/dashboard.service";
+import { errorResponse, successResponse } from "@/backend/lib/api-response";
+import { listProviders } from "@/backend/services/dashboard.service";
 
 export async function GET() {
   try {

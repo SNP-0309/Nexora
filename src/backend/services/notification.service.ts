@@ -1,6 +1,6 @@
 import { NotificationStatus, Prisma } from "@prisma/client";
-import { prisma } from "@/lib/db";
-import { AppError } from "@/lib/errors";
+import { prisma } from "@/backend/lib/db";
+import { AppError } from "@/backend/lib/errors";
 
 export interface NotificationDispatchOptions {
   simulateFailure?: boolean;
